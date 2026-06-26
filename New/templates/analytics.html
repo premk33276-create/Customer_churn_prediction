@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Analytics</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-dark text-light">
+
+<div class="container py-5">
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+    <h1>
+        <i class="fa-solid fa-chart-line"></i>
+        Analytics Dashboard
+    </h1>
+
+    <a href="/results"
+       class="btn btn-primary">
+
+       Dashboard
+
+    </a>
+    <a href="/customers" class="btn btn-primary">
+    View Customers
+    </a>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+
+        <div class="card bg-primary">
+
+            <div class="card-body text-center">
+
+                <i class="fa-solid fa-bullseye fa-2x mb-3"></i>
+
+                <h5>Accuracy</h5>
+
+                <h2>{{ accuracy }}%</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card bg-success">
+
+            <div class="card-body text-center">
+
+                <i class="fa-solid fa-chart-simple fa-2x mb-3"></i>
+
+                <h5>ROC AUC</h5>
+
+                <h2>{{ auc }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card bg-danger">
+
+            <div class="card-body text-center">
+
+                <i class="fa-solid fa-money-bill-trend-up fa-2x mb-3"></i>
+
+                <h5>Revenue At Risk</h5>
+
+                <h2>${{ revenue }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row mt-5">
+
+    <div class="col-lg-6">
+
+        <div class="card bg-secondary">
+
+            <div class="card-body">
+
+                <h4>
+                    Risk Distribution
+                </h4>
+
+                <iframe
+                    src="/risk_chart"
+                    width="100%"
+                    height="400"
+                    frameborder="0">
+
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6">
+
+        <div class="card bg-secondary">
+
+            <div class="card-body">
+
+                <h4>
+                    Feature Importance
+                </h4>
+
+                <iframe
+                    src="/feature_chart"
+                    width="100%"
+                    height="400"
+                    frameborder="0">
+
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card bg-dark border-secondary mt-5">
+
+    <div class="text-white">
+
+        <h4>
+            Business Insights
+        </h4>
+
+        <ul>
+
+            <li>
+                High-risk customers should be targeted immediately.
+            </li>
+
+            <li>
+                Customers with low tenure often churn more frequently.
+            </li>
+
+            <li>
+                Support calls are a strong indicator of churn.
+            </li>
+
+            <li>
+                Long-term contracts typically reduce churn.
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Customer Risk Analysis</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#121212;
+    color:white;
+}
+
+.card{
+    border-radius:15px;
+}
+
+.progress{
+    height:25px;
+}
+
+.table td{
+    vertical-align:middle;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1>
+            <i class="fa-solid fa-users"></i>
+            Customer Risk Analysis
+        </h1>
+
+        <a href="/results" class="btn btn-primary">
+            Dashboard
+        </a>
+
+    </div>
+
+    <!-- Search + Filter -->
+
+    <form method="GET" action="/customers">
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6">
+
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search Customer ID..."
+                    value="{{ search }}">
+
+            </div>
+
+            <div class="col-md-3">
+
+                <select
+                    name="risk"
+                    class="form-select">
+
+                    <option value="all"
+                    {% if risk=="all" %}
+                    selected
+                    {% endif %}>
+                    All Risks
+                    </option>
+
+                    <option value="high"
+                    {% if risk=="high" %}
+                    selected
+                    {% endif %}>
+                    High
+                    </option>
+
+                    <option value="medium"
+                    {% if risk=="medium" %}
+                    selected
+                    {% endif %}>
+                    Medium
+                    </option>
+
+                    <option value="low"
+                    {% if risk=="low" %}
+                    selected
+                    {% endif %}>
+                    Low
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-3 d-grid">
+
+                <button
+                    type="submit"
+                    class="btn btn-success">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <!-- Stats -->
+
+    <div class="alert alert-info">
+
+        Showing
+        <strong>{{ customers|length }}</strong>
+        customers
+
+        |
+        Total Matches:
+        <strong>{{ total_customers }}</strong>
+
+    </div>
+
+    <!-- Table -->
+
+    <div class="card bg-dark border-secondary">
+
+        <div class="card-body">
+
+            <table class="table table-dark table-hover">
+
+                <thead>
+
+                    <tr>
+                        <th>Customer ID</th>
+                        <th>Churn Probability</th>
+                        <th>Risk Level</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for customer in customers %}
+
+                    <tr>
+
+                        <td>
+                            {{ customer.customer_id }}
+                        </td>
+
+                        <td>
+
+                            <div class="progress">
+
+                                <div
+                                    class="progress-bar bg-danger"
+                                    style="width: {{ customer.churn_probability }}%;">
+
+                                    {{ customer.churn_probability }}%
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            {% if customer.risk_level=="High" %}
+
+                            <span class="badge bg-danger">
+                                High
+                            </span>
+
+                            {% elif customer.risk_level=="Medium" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Medium
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-success">
+                                Low
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Pagination -->
+
+    <nav class="mt-4">
+
+        <ul class="pagination justify-content-center">
+
+            {% if page > 1 %}
+
+            <li class="page-item">
+
+                <a
+                    class="page-link"
+                    href="/customers?page={{ page-1 }}&search={{ search }}&risk={{ risk }}">
+
+                    Previous
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+            {% for p in range(1, total_pages + 1) %}
+
+            <li class="page-item {% if p == page %}active{% endif %}">
+
+                <a
+                    class="page-link"
+                    href="/customers?page={{ p }}&search={{ search }}&risk={{ risk }}">
+
+                    {{ p }}
+
+                </a>
+
+            </li>
+
+            {% endfor %}
+
+            {% if page < total_pages %}
+
+            <li class="page-item">
+
+                <a
+                    class="page-link"
+                    href="/customers?page={{ page+1 }}&search={{ search }}&risk={{ risk }}">
+
+                    Next
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+</div>
+
+</body>
+</html>

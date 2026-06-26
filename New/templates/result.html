@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Churn Analytics Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="sidebar">
+
+<div class="brand">
+    <i class="fa-solid fa-chart-line"></i>
+    ChurnAI
+</div>
+
+<ul>
+    <li class="active">
+        <i class="fa-solid fa-house"></i>
+        Dashboard
+    </li>
+    <li class="active">
+    <a href="/customers">
+        <i class="fa-solid fa-users"></i>
+        Customers
+    </a>
+    </li>
+
+    <li class="active">
+    <a href="/analytics">
+        <i class="fa-solid fa-chart-pie"></i>
+        Analytics
+    </a>
+    </li>
+
+    <li class="active">
+    <a href="/reports">
+        <i class="fa-solid fa-file"></i>
+        Reports
+    </a>
+    </li>
+</ul>
+
+</div>
+
+<div class="main">
+<div class="topbar">
+
+    <h2>Customer Churn Dashboard</h2>
+
+    <div class="profile">
+        <i class="fa-solid fa-user"></i>
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+
+        <div class="glass-card">
+
+            <i class="fa-solid fa-bullseye icon"></i>
+
+            <h6>Model Accuracy</h6>
+
+            <h1>{{ accuracy }}%</h1>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="glass-card">
+
+            <i class="fa-solid fa-chart-column icon"></i>
+
+            <h6>ROC AUC</h6>
+
+            <h1>{{ auc }}</h1>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="glass-card">
+
+            <i class="fa-solid fa-money-bill-trend-up icon"></i>
+
+            <h6>Revenue At Risk</h6>
+
+            <h1>${{ revenue }}</h1>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="glass-card mt-4">
+
+    <div class="table-header">
+
+        <h4>Top Churn Customers</h4>
+
+        <input
+        type="text"
+        id="searchInput"
+        placeholder="Search Customer..."
+        class="form-control">
+
+    </div>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Probability</th>
+                <th>Risk</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="customerTable">
+
+        {% for customer in customers %}
+
+        <tr>
+
+            <td>{{ customer.customer_id }}</td>
+
+            <td>
+
+                <div class="progress">
+
+                    <div
+                    class="progress-bar"
+                    style="width:
+                    {{ customer.churn_probability }}%">
+
+                    {{ customer.churn_probability }}%
+
+                    </div>
+
+                </div>
+
+            </td>
+
+            <td>
+
+                {% if customer.risk_level=="High" %}
+
+                <span class="risk high">
+                    High
+                </span>
+
+                {% elif customer.risk_level=="Medium" %}
+
+                <span class="risk medium">
+                    Medium
+                </span>
+
+                {% else %}
+
+                <span class="risk low">
+                    Low
+                </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</div>
+
+<script>
+
+const search =
+document.getElementById("searchInput");
+
+search.addEventListener("keyup",()=>{
+
+let value=
+search.value.toLowerCase();
+
+let rows=
+document.querySelectorAll("#customerTable tr");
+
+rows.forEach(row=>{
+
+row.style.display=
+row.innerText.toLowerCase()
+.includes(value)
+?
+""
+:
+"none";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
